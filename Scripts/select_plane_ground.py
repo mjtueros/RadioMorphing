@@ -310,6 +310,7 @@ def CorrectPlane(IndexAll, DsimAll, PathAll, TargetAntennas, \
         SelectedPlane.injection = shower['injection']
         SelectedPlane.fluctuations = shower['fluctuations']
         SelectedPlane.filter = shower["filter"]
+        SelectedPlane.glevel = shower['altitude']
         Inclination = SelectedPlane.inclination
         SelectedPlane.xmaxpos = xmaxposition 
         Nant = SelectedPlane.InitialShape
