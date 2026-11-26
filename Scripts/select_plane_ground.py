@@ -12,7 +12,7 @@ import glob
 import sys
 from Modules.ShowerClass import Shower, extractData, CerenkovStretch
 import matplotlib.pyplot as plt
-from interpolation_ground import SelectAntennasForInterpolationCorrected, \
+from interpolation_ground import SelectAntennasForInterpolationIA, \
 GetAntennaAnglesSimon, get_center, ComputeAntennaPhi, get_in_shower_plane
 from Modules.ModuleGetXmaxPos import getXmaxPosition
 
@@ -336,9 +336,13 @@ def CorrectPlane(IndexAll, DsimAll, PathAll, TargetAntennas, \
         for j in range(len(IndexAll[i].astype(int))):
             
             SelectedI, SelectedII, SelectedIII, SelectedIV =\
-            SelectAntennasForInterpolationCorrected(pos_sims_angles,\
+            SelectAntennasForInterpolationIA(pos_sims_angles,\
                     pos_des_angle[j], IndexAll[i][j], False, discarded = [])
             
+            # If the antenna cannot be bracketed by 4 simulation antennas, skip it
+            if SelectedI == -1 or SelectedII == -1 or SelectedIII == -1 or SelectedIV == -1:
+                continue
+
             ConditionI = np.sum(SelectedPlane.traces[:,SelectedI])
             ConditionII = np.sum(SelectedPlane.traces[:,SelectedII])
             ConditionIII = np.sum(SelectedPlane.traces[:,SelectedIII])

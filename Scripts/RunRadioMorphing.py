@@ -48,7 +48,11 @@ def run():
         }   
     
     # Perform the radiomorphing
-    
+     
+    print("About to process Radio Morphing")
+    print("Input Parameters")
+    print(shower)    
+
     process(sim_dir, shower, out_dir)
   
     return 
