@@ -1122,7 +1122,6 @@ def ComputeTimeAntennas(TargetShower):
      
     return desiredtime
     
-0
 def do_interpolation_hdf5(TargetShower, IndexAntennas, VoltageTraces, FilteredVoltageTraces, antennamin=0, antennamax=159, DISPLAY=False, usetrace='efield', FillOutliersWithZeros=True):
     '''
     Reads in arrays, looks for neighbours, calls the interpolation and saves the traces

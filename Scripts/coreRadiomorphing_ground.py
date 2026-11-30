@@ -67,8 +67,7 @@ def process(sim_dir, shower,  out_dir):
         
         # We initalize the Target Shower from the input parameters and the selected reference shower
         Nant, RefShower, TargetShower = GenerateTargetShower(selected_plane, shower, XmaxPos)
-        print("start")
-        print_plane(RefShower, TargetShower, dplane)
+        #print_plane(RefShower, TargetShower, dplane)
         
     # =============================================================================
     #                              Scaling

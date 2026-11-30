@@ -259,13 +259,10 @@ def print_plane(RefShower, TargetShower, target_dplane):
     print("Target shower: Energy = %.2f, Zenith = %.2f,  Azimuth = %.2f, \
           Dxmax = %.2d" %(TargetShower.energy, 180 -TargetShower.zenith,\
           TargetShower.azimuth, target_dplane))
-    print(TargetShower.glevel)
     print("")
-
     print("Ref shower: Energy = %.2f, Zenith = %.2f,  Azimuth = %.2f, \
           Dxmax = %.2d" %(RefShower.energy, 180 -RefShower.zenith,\
-          RefShower.azimuth, RefShower.distplane))
-    print(RefShower.glevel)      
+          RefShower.azimuth, RefShower.distplane))      
     print("-----------------------")
     
 
